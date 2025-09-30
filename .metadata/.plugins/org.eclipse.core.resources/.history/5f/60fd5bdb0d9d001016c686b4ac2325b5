@@ -1,0 +1,49 @@
+package exo1;
+
+public class StringEnJetons {
+	private String chaineCarractere;
+	private int prochainCaractereALire;
+
+	public String getChaineCarractere() {
+		return chaineCarractere;
+	}
+
+	public void setChaineCarractere(String chaineCarractere) {
+		this.chaineCarractere = chaineCarractere;
+	}
+	
+	public void avanceJusquAuProchainCaractereNonEspace() {
+		if (chaineCarractere == null || chaineCarractere.isEmpty()) {
+			prochainCaractereALire = -1; 
+			return;
+	    }
+
+		while (prochainCaractereALire < chaineCarractere.length() && chaineCarractere.charAt(prochainCaractereALire) == ' ') {
+            prochainCaractereALire++;
+        }
+	}
+	
+	public void renitialiser() {
+		this.prochainCaractereALire = 0;
+		avanceJusquAuProchainCaractereNonEspace();
+	}
+	
+	public StringEnJetons(String chaineCarractere) {
+		this.chaineCarractere = chaineCarractere;
+		renitialiser();
+	}
+	
+	public Jeton prochainJeton() {
+		if (prochainCaractereALire == chaineCarractere.length()-1) {
+			System.out.println("fin du string");
+			return null;
+		}
+		int debut = prochainCaractereALire;
+		avanceJusquAuProchainCaractereNonEspace();
+		int fin = prochainCaractereALire;
+		System.out.println("debut : " + debut + " fin : " + fin);
+		String token = chaineCarractere.substring(debut, fin);
+		avanceJusquAuProchainCaractereNonEspace();
+		return new Jeton(token);
+	}
+}

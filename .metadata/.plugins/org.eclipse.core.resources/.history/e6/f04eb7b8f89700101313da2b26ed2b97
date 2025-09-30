@@ -1,0 +1,36 @@
+package exo2;
+
+public class Main {
+	public static void main(String[] args) {
+		Graine graine = new Graine();
+		graine.setRaison(97);
+        Hasheur hasher = new Hasheur();
+        hasher.setHash(graine);
+        CompteBancaire compte = new CompteBancaire();
+        compte.setNomProprietaire("theo m");
+        compte.setNumeroComtpe(123456);
+        compte.setHash(hasher);
+
+        // ---------- Utilisation correcte ----------
+        System.out.println("\n--- Utilisation correcte (login -> actions -> logout) ---");
+        compte.login("monMotDePasse123");   // doit réussir
+        compte.afficherDetails();           // accessible après login
+        compte.deposer(250.0);              // dépôt autorisé
+        compte.retirer(100.0);              // retrait autorisé
+        compte.logout();                    // verrouille à nouveau
+
+        // Tenter d'accéder après logout (doit être refusé)
+        compte.afficherDetails();
+
+        // ---------- Utilisation malveillante ----------
+        System.out.println("\n--- Utilisation malveillante (tentative sans login) ---");
+        CompteBancaire compteMal = compte;  // simulateur : attaquant a l'objet mais pas le login
+        // L'attaquant essaie d'accéder sans connaître le mot de passe :
+        compteMal.afficherDetails();        // refusé
+        compteMal.deposer(500.0);           // refusé
+        // Essai de login avec mot de passe incorrect
+        compteMal.login("motDePasseIncorrect"); // échec
+        // Toujours refusé
+        compteMal.afficherDetails();
+	}
+}

@@ -1,0 +1,25 @@
+package exo1;
+
+import java.util.Scanner;
+
+public class exo1Main {
+	public static void main(String[] args) {
+		Scanner scanner = new Scanner(System.in);
+
+        // Demande une phrase à l'utilisateur
+        System.out.println("Entrez une phrase à découper en jetons : ");
+        String texte = scanner.nextLine();
+        System.out.println(texte);
+
+        // Création du tokenizer
+        StringEnJetons tokenizer = new StringEnJetons(texte);
+
+        System.out.println("Découpage en jetons :");
+        Jeton jeton;
+        while ((jeton = tokenizer.prochainJeton()) != null) {
+            System.out.println(jeton);
+        }
+
+        scanner.close();
+	}
+}

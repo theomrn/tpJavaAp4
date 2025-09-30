@@ -1,0 +1,63 @@
+package exo1;
+
+public class StringEnJetons {
+    private String chaineCarractere;
+    private int prochainCaractereALire;
+
+    public String getChaineCarractere() {
+        return chaineCarractere;
+    }
+
+    public void setChaineCarractere(String chaineCarractere) {
+        this.chaineCarractere = chaineCarractere;
+    }
+
+    private void avanceJusquAuProchainCaractereNonEspace() {
+        if (chaineCarractere == null || chaineCarractere.isEmpty()) {
+            prochainCaractereALire = -1;
+            return;
+        }
+
+        while (prochainCaractereALire < chaineCarractere.length() &&
+               Character.isWhitespace(chaineCarractere.charAt(prochainCaractereALire))) {
+            prochainCaractereALire++;
+        }
+
+        if (prochainCaractereALire >= chaineCarractere.length()) {
+            prochainCaractereALire = -1; // plus rien à lire
+        }
+    }
+
+    public void renitialiser() {
+        this.prochainCaractereALire = 0;
+        avanceJusquAuProchainCaractereNonEspace();
+    }
+
+    public StringEnJetons(String chaineCarractere) {
+        this.chaineCarractere = chaineCarractere;
+        renitialiser();
+    }
+
+    public Jeton prochainJeton() {
+        // avancer si besoin
+        avanceJusquAuProchainCaractereNonEspace();
+
+        if (prochainCaractereALire == -1) {
+            return null; // fin atteinte
+        }
+
+        int debut = prochainCaractereALire;
+        int fin = debut;
+
+        while (fin < chaineCarractere.length() &&
+               !Character.isWhitespace(chaineCarractere.charAt(fin))) {
+            fin++;
+        }
+
+        String tokenContent = chaineCarractere.substring(debut, fin);
+
+        prochainCaractereALire = fin; // préparer le prochain appel
+
+        return new Jeton(tokenContent);
+    }
+}

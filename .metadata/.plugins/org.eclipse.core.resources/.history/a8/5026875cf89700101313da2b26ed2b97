@@ -1,0 +1,76 @@
+package exo2;
+
+public class CompteBancaire {
+	private String nomProprietaire;
+	private int numeroCompte;
+	private double montant;
+	private boolean estVerouille;
+	private Hasheur hashMotDePase;
+	
+	public String getNomProprietaire() {
+		return this.nomProprietaire;
+	}
+	
+	public void setNomProprietaire(String nomProprietaire) {
+		this.nomProprietaire = nomProprietaire;
+	}
+	
+	public int getNumeroCompte() {
+		return numeroCompte;
+	}
+	
+	public void setNumeroComtpe(int numeroCompte) {
+		this.numeroCompte = numeroCompte;
+	}
+	
+	public double getMontant() {
+		return this.montant;
+	}
+	
+	public void setEstVerouille(boolean estVerouille) {
+		this.estVerouille = estVerouille;
+	}
+	
+	public Hasheur getHashMotDePasse() {
+		return this.hashMotDePase;
+	}
+	
+	public void login(String motDePasse) {
+		if (hashMotDePase.getHash() == hashMotDePase.hash(motDePasse)) {
+			this.estVerouille = true;
+		}
+	}
+	
+	public void logOut() {
+		this.estVerouille = false;
+	}
+	
+	public void deposer(double argent) {
+		if (!estVerouille) {
+			this.montant += argent;
+		}
+		else {
+			System.out.println("Le compte est verouillé");
+		}
+	}
+	
+	public void retirer(double argent) {
+		if (!estVerouille) {
+			this.montant -= argent;
+		}
+		else {
+			System.out.println("Le compte est verouillé");
+		}
+	}
+	
+	public void afficherDetails() {
+		if (!estVerouille) {
+			System.out.println("compte de : " + nomProprietaire);
+			System.out.println("numéro : " + numeroCompte);
+			System.out.println("solde " + montant);
+		}
+		else {
+			System.out.println("Le compte est verouillé");
+		}
+	}
+}

@@ -1,0 +1,22 @@
+package exo1;
+
+public class Forme {
+	private String couleur;
+
+	public Forme(String couleur) {
+		this.couleur = couleur;
+	}
+	
+	public void setCouleur(String couleur) {
+		this.couleur = couleur;
+	}
+	
+	public String getCouleur() {
+		return this.couleur;
+	}
+	
+	public boolean contientPoint(Point point) {
+		System.out.println("impossible de savoir si le point est dedans sans définir la forme");
+		return false;
+	}
+}

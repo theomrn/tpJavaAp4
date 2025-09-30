@@ -1,0 +1,19 @@
+package exo1;
+
+import java.util.Scanner;
+
+public class exo1Main {
+	public static void main(String[] args) {
+		Scanner scanner = new Scanner(System.in);
+		System.out.println("Entrez un string");
+		String token = scanner.nextLine();
+		StringEnJetons tokenizer = new StringEnJetons(token);
+
+	    Jeton j;
+	    System.out.println("debut boucle");
+	    while ((tokenizer.prochainJeton()) != null) {
+	    	j = tokenizer.prochainJeton();
+	        System.out.println(j.toString());
+	    }
+	}
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item key="hasShownOverlayPopupBefore" value="true"/>
+	<section name="java.lang.Class">
+		<item key="replaceBarOpen" value="true"/>
+		<list key="findhistory">
+			<item value="Cercle"/>
+			<item value="texte"/>
+			<item value="login"/>
+			<item value="grilleGagnate"/>
+			<item value="afficheGrille"/>
+		</list>
+		<list key="replacehistory">
+			<item value="Disque"/>
+			<item value="chaineCarractere"/>
+			<item value="grilleGagnante"/>
+		</list>
+	</section>
+</section>

@@ -1,0 +1,75 @@
+package exo1;
+
+public class StringEnJetons {
+	private String chaineCarractere;
+	private int prochainCaractereALire;
+
+	public String getChaineCarractere() {
+		return chaineCarractere;
+	}
+
+	public void setChaineCarractere(String chaineCarractere) {
+		this.chaineCarractere = chaineCarractere;
+	}
+	
+	public void avanceJusquAuProchainCaractereNonEspace() {
+		if (chaineCarractere == null || chaineCarractere.isEmpty()) {
+			prochainCaractereALire = -1; 
+			return;
+	    }
+
+		for (int i=prochainCaractereALire; i<chaineCarractere.length(); i++) {
+			if (chaineCarractere.charAt(i) == ' ') {
+				prochainCaractereALire = i;
+				return;
+			}
+		}
+	}
+	
+	public void renitialiser() {
+		this.prochainCaractereALire = 0;
+	}
+	
+	public StringEnJetons(String chaineCarractere) {
+		this.chaineCarractere = chaineCarractere;
+		renitialiser();
+	}
+	
+	public Jeton prochainJeton() {
+		/*
+		if (prochainCaractereALire == chaineCarractere.length()-1) {
+			System.out.println("fin du string");
+			return null;
+		}
+		int debut = prochainCaractereALire;
+		avanceJusquAuProchainCaractereNonEspace();
+		int fin = prochainCaractereALire;
+		String token = chaineCarractere.substring(debut, fin);
+		return new Jeton(token);
+		*/
+		// Sauter les espaces
+		
+        avanceJusquAuProchainCaractereNonEspace();
+
+        if (prochainCaractereALire == chaineCarractere.length()-1) {
+			System.out.println("fin du string");
+			return null;
+		}
+
+        int debut = prochainCaractereALire;
+        int fin = debut;
+
+        // Avancer jusqu’au prochain espace ou fin de chaîne
+        while (fin < chaineCarractere.length() &&
+               !Character.isWhitespace(chaineCarractere.charAt(fin))) {
+            fin++;
+        }
+
+        String token = chaineCarractere.substring(debut, fin);
+
+        // Mettre à jour pour le prochain appel
+        prochainCaractereALire = fin;
+
+        return new Jeton(token);
+	}
+}

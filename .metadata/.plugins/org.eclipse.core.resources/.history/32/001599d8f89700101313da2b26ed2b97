@@ -1,0 +1,22 @@
+package exo2;
+
+import java.util.Scanner;
+
+public class Hasheur {
+	Graine graine;
+	
+	public int hash(String objet) {
+		Scanner scanner = new Scanner(System.in);
+		System.out.println("choisissez un nombre premier qui servira de graine");
+		int value = scanner.nextInt();
+		graine.setRaison(value);
+		for (int i=0;i<objet.length();i++) {
+			this.hash = this.hash * graine.getRaison() + (int)objet.charAt(i);
+		}
+		return this.hash;
+	}
+	
+	public void setGraine(Graine graine) {
+		this.graine = graine;
+	}
+}
